@@ -6,6 +6,12 @@ A personal archive of what I have done in tech during 2026. This website is a pl
 
 - React
 - Vite
+- Tailwind CSS v4
+- Lucide React
+
+## Archive content
+
+Edit [`src/data/archive_2026.json`](src/data/archive_2026.json) to update the stats, milestones, graveyard, and 2027 goals. Each milestone needs `id`, `title`, `date`, `category`, `status`, `summary`, `stack`, `friction`, and `link`. Categories are `Local-First AI`, `Hardware`, and `Data & Research`; statuses are `Shipped`, `WIP`, and `Research`.
 
 ## Getting started
 

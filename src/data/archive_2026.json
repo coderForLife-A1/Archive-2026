@@ -1,0 +1,228 @@
+{
+  "description": "A running record of the projects, research, and lessons that shaped my 2026 in tech.",
+  "stats": [
+    {
+      "value": "05",
+      "label": "LOCAL-FIRST REPOS",
+      "detail": "Hacktoberfest Completionist++"
+    },
+    {
+      "value": "01",
+      "label": "FINTECH INTERNSHIP",
+      "detail": "Bluestock"
+    },
+    {
+      "value": "02",
+      "label": "ESP32 ROBOTS",
+      "detail": "Hexabot + EMO Bot"
+    },
+    {
+      "value": "01",
+      "label": "UROP RESEARCH PROJECT",
+      "detail": "Federated learning"
+    },
+    {
+      "value": "8.6",
+      "label": "CGPA",
+      "detail": "Academic year"
+    }
+  ],
+  "items": [
+    {
+      "id": "resillo",
+      "title": "ResillO",
+      "date": "Oct 2026",
+      "category": "Local-First AI",
+      "status": "Shipped",
+      "summary": "One of five local-first repositories contributing to my Hacktoberfest 2026 Completionist++ milestone.",
+      "stack": ["Local-first", "Open source", "Hacktoberfest"],
+      "friction": "The issue looked self-contained; fitting the fix into the project's existing flow took longer than expected.",
+      "link": "#"
+    },
+    {
+      "id": "edgeecho",
+      "title": "EdgeEcho",
+      "date": "Oct 2026",
+      "category": "Local-First AI",
+      "status": "Shipped",
+      "summary": "A local-first repository contribution completed as part of Hacktoberfest 2026 Completionist++.",
+      "stack": ["Local-first", "Open source", "Hacktoberfest"],
+      "friction": "The happy path was easy; edge cases kept the contribution from being a quick patch.",
+      "link": "#"
+    },
+    {
+      "id": "devwhisper",
+      "title": "DevWhisper",
+      "date": "Oct 2026",
+      "category": "Local-First AI",
+      "status": "Shipped",
+      "summary": "A local-first repository contribution completed as part of Hacktoberfest 2026 Completionist++.",
+      "stack": ["Local-first", "Open source", "Hacktoberfest"],
+      "friction": "Understanding the intended behavior took longer than writing the change.",
+      "link": "#"
+    },
+    {
+      "id": "unison",
+      "title": "Unison",
+      "date": "Oct 2026",
+      "category": "Local-First AI",
+      "status": "Shipped",
+      "summary": "A local-first repository contribution completed as part of Hacktoberfest 2026 Completionist++.",
+      "stack": ["Local-first", "Open source", "Hacktoberfest"],
+      "friction": "The daemon and client IPC boundaries kept moving while I was trying to stabilize them.",
+      "link": "#"
+    },
+    {
+      "id": "daemon",
+      "title": "Daemon",
+      "date": "Oct 2026",
+      "category": "Local-First AI",
+      "status": "Shipped",
+      "summary": "A local-first repository contribution completed as part of Hacktoberfest 2026 Completionist++.",
+      "stack": ["Local-first", "Open source", "Hacktoberfest"],
+      "friction": "The integration details took longer than the feature looked like it should.",
+      "link": "#"
+    },
+    {
+      "id": "focusbuddy",
+      "title": "FocusBuddy",
+      "date": "2026",
+      "category": "Local-First AI",
+      "status": "WIP",
+      "summary": "An adversarially tested CV eye-tracking focus tool with Supabase authentication.",
+      "stack": ["Computer vision", "Eye tracking", "Adversarial testing", "Supabase Auth"],
+      "friction": "I started overhauling CV behavior and auth before the trust boundaries between them were settled.",
+      "link": "#"
+    },
+    {
+      "id": "expense-tracker",
+      "title": "Personal Expense Tracker",
+      "date": "2026",
+      "category": "Local-First AI",
+      "status": "WIP",
+      "summary": "A local-first expense tracker with UPI intent, SMS parsing, and on-device transaction categorization.",
+      "stack": ["React Native", "Expo", "SQLite", "UPI intent", "SMS parsing", "On-device categorization"],
+      "friction": "UPI intent and SMS parsing do not share a clean source of truth, and categorization is still unfinished.",
+      "link": "#"
+    },
+    {
+      "id": "esp32-hexabot",
+      "title": "ESP32 Hexabot",
+      "date": "2026",
+      "category": "Hardware",
+      "status": "Shipped",
+      "summary": "An 18-servo hexapod robot built around an ESP32.",
+      "stack": ["ESP32", "18 servos", "Embedded C++", "Robotics"],
+      "friction": "Eighteen servos made power and control integration the bottleneck, not the motion demo.",
+      "link": "#"
+    },
+    {
+      "id": "emo-bot",
+      "title": "EMO Bot",
+      "date": "2026",
+      "category": "Hardware",
+      "status": "Shipped",
+      "summary": "An ESP32-powered desktop companion experiment.",
+      "stack": ["ESP32", "Embedded C++", "Electronics", "Prototyping"],
+      "friction": "Individual interactions were easier to demo than to make feel like one consistent companion.",
+      "link": "#"
+    },
+    {
+      "id": "project-vera",
+      "title": "Project Vera",
+      "date": "2026",
+      "category": "Data & Research",
+      "status": "WIP",
+      "summary": "Passive acoustic monitoring for elderly care, designed to work without room sensors.",
+      "stack": ["Audio signal processing", "Acoustic monitoring", "Edge computing", "Privacy-first design"],
+      "friction": "The -41.1 dBFS energy gate needed repeated calibration before quiet-room audio could be trusted.",
+      "link": "#"
+    },
+    {
+      "id": "bluestock-internship",
+      "title": "Bluestock Fintech Internship",
+      "date": "2026",
+      "category": "Data & Research",
+      "status": "Shipped",
+      "summary": "Built SQLite data pipelines around `bluestock_mf.db` and `nifty100.db` during a fintech internship.",
+      "stack": ["SQLite", "Data pipelines", "Fintech", "Python"],
+      "friction": "The pipeline work was only as dependable as the assumptions I made about source data.",
+      "link": "#"
+    },
+    {
+      "id": "urop-federated-learning",
+      "title": "UROP Federated Learning",
+      "date": "2026",
+      "category": "Data & Research",
+      "status": "Research",
+      "summary": "A UROP research project exploring privacy-preserving federated learning for disaster intelligence.",
+      "stack": ["Federated learning", "Privacy-preserving ML", "Disaster intelligence", "Research"],
+      "friction": "Privacy claims are not meaningful until the training setup and its trade-offs are measurable.",
+      "link": "#"
+    },
+    {
+      "id": "artpark-codeforge",
+      "title": "ArtPark CodeForge (IISc)",
+      "date": "2026",
+      "category": "Data & Research",
+      "status": "Shipped",
+      "summary": "Built Career Path Architect as part of ArtPark CodeForge at IISc.",
+      "stack": ["Career guidance", "Product design", "ArtPark CodeForge", "IISc"],
+      "friction": "A career path is easy to draw as a flowchart and much harder to make useful to a real person.",
+      "link": "#"
+    },
+    {
+      "id": "competitions-and-certs",
+      "title": "Competitions & Certs",
+      "date": "2026",
+      "category": "Data & Research",
+      "status": "Shipped",
+      "summary": "Completed SWAYAM-NPTEL OS Fundamentals and HackerRank Problem Solving (Intermediate), and mentored for NASA Space Apps.",
+      "stack": ["SWAYAM-NPTEL", "OS Fundamentals", "HackerRank", "NASA Space Apps", "Mentoring"],
+      "friction": "A certificate records completion, not whether I can still explain the material without the notes.",
+      "link": "#"
+    }
+  ],
+  "graveyard": [
+    {
+      "id": "focusbuddy-cv-auth-overhaul",
+      "title": "FocusBuddy CV/auth overhaul",
+      "date": "2026",
+      "friction": "The eye-tracking flow and Supabase auth needed a boundary redesign; layering fixes on top had stopped being maintainable."
+    },
+    {
+      "id": "vera-energy-gate",
+      "title": "Project Vera energy gate",
+      "date": "2026",
+      "friction": "The -41.1 dBFS gate was not calibrated well enough for quiet environments, so it could not be trusted as a reliable signal."
+    },
+    {
+      "id": "unison-daemon-ipc",
+      "title": "Unison daemon IPC split",
+      "date": "2026",
+      "friction": "The daemon/client IPC split kept shifting, and the churn stalled a clean, stable interface."
+    }
+  ],
+  "goals2027": [
+    {
+      "id": "ship-wip-projects",
+      "title": "Ship FocusBuddy, Project Vera, and Unison v0.1.0 to real users",
+      "description": "Get them out of private development and learn from actual use."
+    },
+    {
+      "id": "benchmark-local-ai",
+      "title": "Benchmark local-first AI RAM and VRAM footprints",
+      "description": "Measure representative workloads on consumer hardware and publish the results."
+    },
+    {
+      "id": "one-flagship-wip",
+      "title": "Enforce a strict one-flagship WIP limit",
+      "description": "Do not start a new flagship project until the current one ships or is deliberately archived."
+    },
+    {
+      "id": "technical-talk",
+      "title": "Deliver my first technical talk at a Chennai or Mumbai meetup",
+      "description": "Prepare a practical talk, submit it to a meetup, and present it in person."
+    }
+  ]
+}
