@@ -251,3 +251,41 @@ code { padding: 2px 5px; background: #1b1b1b; color: #ccc; font: 11px var(--mono
   .project-card { min-height: 210px; }
   .project-modal { max-height: calc(100dvh - 40px); overflow-y: auto; }
 }
+
+.graveyard-section { margin: 0 0 62px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.graveyard-summary { display: flex; min-height: 65px; align-items: center; justify-content: space-between; gap: 16px; cursor: pointer; list-style: none; }
+.graveyard-summary::-webkit-details-marker { display: none; }
+.graveyard-title, .graveyard-summary-meta { display: inline-flex; align-items: center; gap: 10px; }
+.graveyard-title { color: #c2c2c2; font: 11px var(--mono); }
+.graveyard-title svg { color: #8d8d8d; }
+.graveyard-summary-meta { color: #777; font: 9px var(--mono); }
+.graveyard-chevron { transition: transform .15s; }
+.graveyard-section[open] .graveyard-chevron { transform: rotate(180deg); }
+.graveyard-logs { padding: 0 0 15px 25px; border-left: 1px solid #303030; margin: 0 0 20px 7px; }
+.graveyard-log { position: relative; padding: 4px 0 19px 16px; }
+.graveyard-log::before { position: absolute; top: 8px; left: -29px; width: 7px; height: 7px; border: 1px solid #555; border-radius: 50%; background: #0a0a0a; content: ""; }
+.graveyard-log-meta { display: flex; flex-wrap: wrap; gap: 10px; color: #777; font: 9px var(--mono); }
+.log-index { color: #999; }
+.log-level { color: #a68e63; }
+.graveyard-log h3 { margin: 7px 0 5px; font: 600 14px var(--mono); }
+.graveyard-log p { max-width: 760px; margin: 0; color: #929292; font: 11px/1.7 var(--mono); }
+.goals-section { display: block; padding: 52px 0 0; border-top: 0; }
+.goals-heading { align-items: center; margin-bottom: 28px; }
+.goals-heading h2 { font: 500 clamp(20px, 3vw, 29px)/1.2 var(--mono); letter-spacing: -.05em; }
+.goals-year { color: #292929; }
+.goals-list { max-width: 900px; }
+.goal-item { grid-template-columns: 46px minmax(0, 1fr); gap: 14px; padding: 18px 0; }
+.goal-number { color: #7d7d7d; font-size: 10px; }
+.goal-copy { display: flex; flex-direction: column; gap: 6px; }
+.goal-title { font: 500 14px var(--display); }
+.goal-description { grid-column: auto; color: #858585; font-size: 11px; }
+.goals-footer { margin-top: 37px; padding: 16px 0 20px; border-top: 1px solid var(--line); color: #737373; font: 9px/1.6 var(--mono); }
+
+@media (max-width: 500px) {
+  .graveyard-summary { align-items: flex-start; padding: 18px 0; }
+  .graveyard-title { align-items: flex-start; font-size: 9px; line-height: 1.6; }
+  .graveyard-summary-meta { white-space: nowrap; font-size: 8px; }
+  .graveyard-log-meta { gap: 7px; font-size: 8px; }
+  .graveyard-log p { font-size: 10px; }
+  .goal-title { font-size: 12px; line-height: 1.6; }
+}

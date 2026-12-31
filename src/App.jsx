@@ -11,7 +11,6 @@ export default function App() {
   const [activeFilter, setActiveFilter] = useState("All");
   const [showOnlyWip, setShowOnlyWip] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
-  const [isGraveyardOpen, setIsGraveyardOpen] = useState(false);
 
   const filteredProjects = useMemo(
     () => archive.items.filter((item) => {
@@ -32,10 +31,6 @@ export default function App() {
             <p className="eyebrow">THE COLLECTION</p>
             <h2>Things I made<span className="accent">.</span></h2>
           </div>
-          <button className="quiet-button" onClick={() => setIsGraveyardOpen(true)}>
-            <span aria-hidden="true">↗</span> The graveyard
-            <span className="button-count">{archive.graveyard.length}</span>
-          </button>
         </div>
         <FilterBar
           activeFilter={activeFilter}
@@ -46,19 +41,10 @@ export default function App() {
         <BentoGrid items={filteredProjects} onSelect={setSelectedProject} />
       </section>
 
+      <GraveyardDrawer entries={archive.graveyard} />
       <Goals2027 goals={archive.goals2027} />
 
-      <footer className="footer">
-        <span>AN OPEN NOTEBOOK, NOT A FINISHED STORY.</span>
-        <span>MADE BY EKANSH · 2026</span>
-      </footer>
-
       <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
-      <GraveyardDrawer
-        isOpen={isGraveyardOpen}
-        projects={archive.graveyard}
-        onClose={() => setIsGraveyardOpen(false)}
-      />
     </main>
   );
 }
