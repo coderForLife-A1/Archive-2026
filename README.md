@@ -7,6 +7,10 @@ A personal archive of what I have done in tech during 2026. This website is a pl
 - React
 - Vite
 
+## Archive content
+
+Edit [`src/data/archive_2026.json`](src/data/archive_2026.json) to add your entries. Projects use `id`, `title`, `category`, `status`, `date`, and `description`; optional fields include `details`, `stack`, `link`, and `symbol`. Add abandoned ideas to `graveyard` and plans to `goals2027`.
+
 ## Getting started
 
 The website uses Node.js and npm. A project-local Python virtual environment is also available in `.venv`.
