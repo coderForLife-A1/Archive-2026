@@ -1,21 +1,38 @@
-export default function FilterBar({ items, activeFilter, onFilterChange }) {
-  const categories = [...new Set(items.map((item) => item.category))];
-  const filters = ["All", ...categories];
+import { SlidersHorizontal } from "lucide-react";
 
+const categories = ["All", "Local-First AI", "Hardware", "Data & Research"];
+
+export default function FilterBar({
+  activeFilter,
+  onFilterChange,
+  showOnlyWip,
+  onToggleWip,
+}) {
   return (
-    <div className="filter-bar" aria-label="Filter archive">
-      {filters.map((filter) => (
-        <button
-          className={`filter-chip${activeFilter === filter ? " is-active" : ""}`}
-          key={filter}
-          type="button"
-          aria-pressed={activeFilter === filter}
-          onClick={() => onFilterChange(filter)}
-        >
-          {filter}
-          {filter === "All" && <span className="filter-count">{items.length}</span>}
-        </button>
-      ))}
+    <div className="filter-row">
+      <div className="filter-bar" aria-label="Filter archive by category">
+        {categories.map((category) => (
+          <button
+            className={`filter-chip${activeFilter === category ? " is-active" : ""}`}
+            key={category}
+            type="button"
+            aria-pressed={activeFilter === category}
+            onClick={() => onFilterChange(category)}
+          >
+            {category}
+          </button>
+        ))}
+      </div>
+      <button
+        className={`wip-toggle${showOnlyWip ? " is-active" : ""}`}
+        type="button"
+        aria-pressed={showOnlyWip}
+        onClick={onToggleWip}
+      >
+        <SlidersHorizontal size={14} aria-hidden="true" />
+        WIP only
+        <span className="toggle-track" aria-hidden="true"><span /></span>
+      </button>
     </div>
   );
 }

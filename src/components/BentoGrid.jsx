@@ -1,36 +1,41 @@
-export default function BentoGrid({ projects, onSelect }) {
-  if (projects.length === 0) {
+import { ArrowUpRight } from "lucide-react";
+
+export default function BentoGrid({ items, onSelect }) {
+  if (items.length === 0) {
     return (
       <div className="empty-state">
-        <span className="empty-icon" aria-hidden="true">✳</span>
-        <p className="eyebrow">ROOM TO GROW</p>
-        <h3>The first entry is waiting.</h3>
-        <p>Add your projects and experiments to <code>src/data/archive_2026.json</code> to start filling the archive.</p>
+        <p className="eyebrow">NO MATCHES</p>
+        <h3>Nothing in this slice of the archive.</h3>
+        <p>Try another category or turn off the WIP-only filter.</p>
       </div>
     );
   }
 
   return (
     <div className="bento-grid">
-      {projects.map((project, index) => (
+      {items.map((item) => (
         <button
-          className={`project-card project-card-${index % 4}`}
-          key={project.id}
+          className="project-card"
+          key={item.id}
           type="button"
-          onClick={() => onSelect(project)}
-          aria-label={`View ${project.title}`}
+          onClick={() => onSelect(item)}
+          aria-label={`View ${item.title} details`}
         >
           <span className="card-topline">
-            <span className="card-category">{project.category}</span>
-            <span className={`card-status status-${project.status?.toLowerCase()}`}>{project.status}</span>
+            <span className="card-category">{item.category}</span>
+            <span className={`card-status status-${item.status.toLowerCase()}`}>{item.status}</span>
           </span>
-          <span className="card-symbol" aria-hidden="true">{project.symbol || "✳"}</span>
-          <span className="card-content">
-            <span className="card-date">{project.date}</span>
-            <span className="card-title">{project.title}</span>
-            <span className="card-description">{project.summary}</span>
+          <span className="card-date">{item.date}</span>
+          <span className="card-title">{item.title}</span>
+          <span className="card-description">{item.summary}</span>
+          <span className="card-footer">
+            <span className="card-stack">
+              {item.stack.slice(0, 3).map((tag) => (
+                <span className="stack-pill" key={tag}>{tag}</span>
+              ))}
+            </span>
+            <ArrowUpRight className="card-arrow" size={16} aria-hidden="true" />
           </span>
-          <span className="card-arrow" aria-hidden="true">↗</span>
         </button>
       ))}
     </div>

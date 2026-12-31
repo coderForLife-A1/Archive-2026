@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { ArrowUpRight, X } from "lucide-react";
+import { AlertTriangle, ArrowUpRight, X } from "lucide-react";
 
 export default function ProjectModal({ project, onClose }) {
   useEffect(() => {
@@ -24,22 +24,32 @@ export default function ProjectModal({ project, onClose }) {
         aria-labelledby="modal-title"
         onMouseDown={(event) => event.stopPropagation()}
       >
-        <button className="icon-button modal-close" type="button" onClick={onClose} aria-label="Close project details"><X size={18} /></button>
+        <button className="icon-button modal-close" type="button" onClick={onClose} aria-label="Close project details">
+          <X size={18} />
+        </button>
         <p className="eyebrow">{project.category} <span className="modal-divider">/</span> {project.date}</p>
-        <h2 id="modal-title">{project.title}</h2>
+        <div className="modal-title-row">
+          <h2 id="modal-title">{project.title}</h2>
+          <span className={`card-status status-${project.status.toLowerCase()}`}>{project.status}</span>
+        </div>
         <p className="modal-description">{project.summary}</p>
-        {project.stack?.length > 0 && (
-          <div className="tag-list">
-            {project.stack.map((item) => <span className="tag" key={item}>{item}</span>)}
-          </div>
-        )}
+        <div className="tag-list">
+          {project.stack.map((item) => <span className="tag" key={item}>{item}</span>)}
+        </div>
         <div className="friction-note">
-          <p className="eyebrow">WHAT BROKE / WHAT'S UNFINISHED</p>
+          <div className="friction-heading">
+            <AlertTriangle size={14} aria-hidden="true" />
+            <span>// Reality Check / Friction</span>
+          </div>
           <p>{project.friction}</p>
         </div>
-        {project.link && (
-          <a className="text-link modal-link" href={project.link} target="_blank" rel="noreferrer">
-            Visit project <ArrowUpRight size={14} aria-hidden="true" />
+        {project.link === "#" ? (
+          <span className="project-link is-disabled" aria-disabled="true">
+            Link coming soon <ArrowUpRight size={14} aria-hidden="true" />
+          </span>
+        ) : (
+          <a className="project-link" href={project.link} target="_blank" rel="noreferrer">
+            Open project <ArrowUpRight size={14} aria-hidden="true" />
           </a>
         )}
       </section>

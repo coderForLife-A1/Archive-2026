@@ -9,41 +9,22 @@ import ProjectModal from "./components/ProjectModal.jsx";
 
 export default function App() {
   const [activeFilter, setActiveFilter] = useState("All");
+  const [showOnlyWip, setShowOnlyWip] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
   const [isGraveyardOpen, setIsGraveyardOpen] = useState(false);
 
   const filteredProjects = useMemo(
-    () =>
-      activeFilter === "All"
-        ? archive.items
-        : archive.items.filter((item) => item.category === activeFilter),
-    [activeFilter],
+    () => archive.items.filter((item) => {
+      const matchesCategory = activeFilter === "All" || item.category === activeFilter;
+      const matchesStatus = !showOnlyWip || item.status === "WIP";
+      return matchesCategory && matchesStatus;
+    }),
+    [activeFilter, showOnlyWip],
   );
 
   return (
     <main className="page-shell font-sans">
-      <header className="topbar">
-        <a className="wordmark" href="#home" aria-label="Archive 2026 home">
-          <span className="wordmark-mark">A</span>
-          <span>EKANSH<span className="wordmark-muted">.ARCHIVE</span></span>
-        </a>
-        <span className="topbar-year">INDEPENDENTLY COLLECTED · 2026</span>
-      </header>
-
-      <section id="home" className="hero">
-        <div className="hero-copy">
-          <p className="eyebrow"><span className="status-dot" /> A YEAR IN PROGRESS</p>
-          <h1>Building things.<br /><span>Learning out loud.</span></h1>
-          <p className="hero-description">
-            {archive.description}
-          </p>
-          <a className="text-link" href="#archive">Explore the archive <span aria-hidden="true">↓</span></a>
-        </div>
-        <HeroStats stats={archive.stats} />
-        <div className="hero-orbit orbit-one" aria-hidden="true" />
-        <div className="hero-orbit orbit-two" aria-hidden="true" />
-        <span className="hero-index" aria-hidden="true">01 / 26</span>
-      </section>
+      <HeroStats stats={archive.stats} />
 
       <section id="archive" className="archive-section">
         <div className="section-heading">
@@ -57,11 +38,12 @@ export default function App() {
           </button>
         </div>
         <FilterBar
-          items={archive.items}
           activeFilter={activeFilter}
           onFilterChange={setActiveFilter}
+          showOnlyWip={showOnlyWip}
+          onToggleWip={() => setShowOnlyWip((current) => !current)}
         />
-        <BentoGrid projects={filteredProjects} onSelect={setSelectedProject} />
+        <BentoGrid items={filteredProjects} onSelect={setSelectedProject} />
       </section>
 
       <Goals2027 goals={archive.goals2027} />
