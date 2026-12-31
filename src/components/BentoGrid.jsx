@@ -28,7 +28,7 @@ export default function BentoGrid({ projects, onSelect }) {
           <span className="card-content">
             <span className="card-date">{project.date}</span>
             <span className="card-title">{project.title}</span>
-            <span className="card-description">{project.description}</span>
+            <span className="card-description">{project.summary}</span>
           </span>
           <span className="card-arrow" aria-hidden="true">↗</span>
         </button>

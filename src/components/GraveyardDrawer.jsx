@@ -1,3 +1,5 @@
+import { X } from "lucide-react";
+
 export default function GraveyardDrawer({ isOpen, projects, onClose }) {
   if (!isOpen) return null;
 
@@ -10,7 +12,7 @@ export default function GraveyardDrawer({ isOpen, projects, onClose }) {
             <p className="eyebrow">SOME IDEAS REST HERE</p>
             <h2 id="graveyard-title">The graveyard<span className="accent">.</span></h2>
           </div>
-          <button className="icon-button" type="button" onClick={onClose} aria-label="Close graveyard">×</button>
+          <button className="icon-button" type="button" onClick={onClose} aria-label="Close graveyard"><X size={18} /></button>
         </div>
         <p className="drawer-intro">Not every idea makes it to the finish line. These are still part of the process.</p>
         {projects.length === 0 ? (
@@ -25,8 +27,7 @@ export default function GraveyardDrawer({ isOpen, projects, onClose }) {
               <article className="graveyard-item" key={project.id}>
                 <span className="graveyard-date">{project.date}</span>
                 <h3>{project.title}</h3>
-                <p>{project.description}</p>
-                {project.lesson && <p className="graveyard-lesson"><strong>Takeaway:</strong> {project.lesson}</p>}
+                <p>{project.friction}</p>
               </article>
             ))}
           </div>

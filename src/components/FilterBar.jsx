@@ -1,5 +1,5 @@
-export default function FilterBar({ projects, activeFilter, onFilterChange }) {
-  const categories = [...new Set(projects.map((project) => project.category))];
+export default function FilterBar({ items, activeFilter, onFilterChange }) {
+  const categories = [...new Set(items.map((item) => item.category))];
   const filters = ["All", ...categories];
 
   return (
@@ -13,7 +13,7 @@ export default function FilterBar({ projects, activeFilter, onFilterChange }) {
           onClick={() => onFilterChange(filter)}
         >
           {filter}
-          {filter === "All" && <span className="filter-count">{projects.length}</span>}
+          {filter === "All" && <span className="filter-count">{items.length}</span>}
         </button>
       ))}
     </div>

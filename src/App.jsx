@@ -15,13 +15,13 @@ export default function App() {
   const filteredProjects = useMemo(
     () =>
       activeFilter === "All"
-        ? archive.projects
-        : archive.projects.filter((project) => project.category === activeFilter),
+        ? archive.items
+        : archive.items.filter((item) => item.category === activeFilter),
     [activeFilter],
   );
 
   return (
-    <main className="page-shell">
+    <main className="page-shell font-sans">
       <header className="topbar">
         <a className="wordmark" href="#home" aria-label="Archive 2026 home">
           <span className="wordmark-mark">A</span>
@@ -39,7 +39,7 @@ export default function App() {
           </p>
           <a className="text-link" href="#archive">Explore the archive <span aria-hidden="true">↓</span></a>
         </div>
-        <HeroStats projects={archive.projects} goals={archive.goals2027} />
+        <HeroStats stats={archive.stats} />
         <div className="hero-orbit orbit-one" aria-hidden="true" />
         <div className="hero-orbit orbit-two" aria-hidden="true" />
         <span className="hero-index" aria-hidden="true">01 / 26</span>
@@ -57,7 +57,7 @@ export default function App() {
           </button>
         </div>
         <FilterBar
-          projects={archive.projects}
+          items={archive.items}
           activeFilter={activeFilter}
           onFilterChange={setActiveFilter}
         />
